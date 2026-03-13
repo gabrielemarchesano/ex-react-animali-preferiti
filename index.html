@@ -14,9 +14,23 @@
 
   <script type="text/babel">
     const ReactApp = () => {
-      const animals = ["Cane", "Gatto", "Pappagallo", "Tartaruga", "Cavallo"]
+      const { useState } = React;
+      const [ animals, setAnimals ] = useState([]);
+      const animalsChoices = ["Cane", "Gatto", "Pappagallo", "Cavallo", "Panda"];
+      console.log(animals)
+
+      const addAnimal = () => {
+        const choicedAnimal = (animalsChoices.splice(Math.floor(Math.random() * animalsChoices.length))[0]);
+        if(choicedAnimal){
+          setAnimals([
+            ...animals,
+            choicedAnimal
+          ]);
+        }
+      }
       return(
         <div>
+          <button onClick={addAnimal}>Aggiungi animale</button>
           <details>
             <summary>Animali</summary>
             <ul>
